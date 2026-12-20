@@ -1,0 +1,10 @@
+# berkas yang TIDAK boleh masuk repositori
+build/
+install/
+log/
+*.bag
+*.db3
+.env
+.vscode/
+__pycache__/
+.pytest_cache/
