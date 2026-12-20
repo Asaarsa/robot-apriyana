@@ -2,10 +2,12 @@
 
 
 class PID:
-    def __init__(self, kp, ki, kd):
+    def __init__(self, kp, ki, kd, out_min=-100.0, out_max=100.0):
         self.kp = kp
         self.ki = ki
         self.kd = kd
+        self.out_min = out_min
+        self.out_max = out_max
         self.integral = 0.0
         self.prev_error = None
 
@@ -19,4 +21,5 @@ class PID:
         self.integral += error * dt
         derivative = 0.0 if self.prev_error is None else (error - self.prev_error) / dt
         self.prev_error = error
-        return self.kp * error + self.ki * self.integral + self.kd * derivative
+        output = self.kp * error + self.ki * self.integral + self.kd * derivative
+        return max(self.out_min, min(self.out_max, output))
